@@ -1,0 +1,56 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   order.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hingenc <hingenc@student.42istanbul.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 20:06:17 by hingenc           #+#    #+#             */
+/*   Updated: 2026/11/30 20:07:06 by hingenc          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	is_sorted(t_array *a)
+{
+	int	i;
+
+	if (a->size <= 1)
+		return (1);
+	i = 0;
+	while (i < a->size - 1)
+	{
+		if (a->array[i] > a->array[i + 1])
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+double	compute_disorder(t_array *a)
+{
+	int		i;
+	int		j;
+	long	mistakes;
+	long	total_pairs;
+
+	mistakes = 0;
+	total_pairs = 0;
+	i = 0;
+	while (i < a->size)
+	{
+		j = i + 1;
+		while (j < a->size)
+		{
+			total_pairs++;
+			if (a->array[i] > a->array[j])
+				mistakes++;
+			j++;
+		}
+		i++;
+	}
+	if (total_pairs == 0)
+		return (0.0);
+	return ((double)mistakes / (double)total_pairs);
+}
