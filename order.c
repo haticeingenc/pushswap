@@ -6,7 +6,7 @@
 /*   By: hingenc <hingenc@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:06:17 by hingenc           #+#    #+#             */
-/*   Updated: 2026/11/30 20:07:06 by hingenc          ###   ########.fr       */
+/*   Updated: 2026/12/01 22:57:15 by hingenc          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,19 @@ double	compute_disorder(t_array *a)
 	if (total_pairs == 0)
 		return (0.0);
 	return ((double)mistakes / (double)total_pairs);
+}
+
+void	sort_adaptive(t_stacks *s)
+{
+	double	disorder;
+
+	if (!s || is_sorted(&s->a))
+		return ;
+	disorder = compute_disorder(&s->a);
+	if (disorder < 0.2)
+		sort_simple(s);
+	else if (disorder < 0.5)
+		sort_medium(s);
+	else
+		sort_complex(s);
 }
